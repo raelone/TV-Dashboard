@@ -97,7 +97,7 @@ function render(key){
  if(key==='brixton'||key==='denmark')html='<div class="single-line">'+html+'</div>';
  el(key+'-body').innerHTML=html;foot(key,key);
 }
-function summary(){var unavailable=keys.filter(function(k){return errors[k]||!data[k]||Date.now()-Date.parse(data[k].generatedAt)>120000;});el('connection').innerHTML='<span class="footer-dot" style="background:'+(unavailable.length?'#ffce7f':'#83e4b4')+'"></span>'+(unavailable.length?'Some feeds need attention':'Live · Refreshes every 55s');}
+function summary(){var unavailable=keys.filter(function(k){return errors[k]||!data[k]||Date.now()-Date.parse(data[k].generatedAt)>120000;});el('connection').innerHTML='<span class="footer-dot" style="background:'+(unavailable.length?'#ffce7f':'#83e4b4')+'"></span>'+(unavailable.length?'Some feeds need attention':'Live · Refreshes every 15s');}
 function xhr(url,done){
  var request=new XMLHttpRequest(),finished=false,timer;
  function finish(error,value){if(finished)return;finished=true;clearTimeout(timer);done(error,value,request);}
