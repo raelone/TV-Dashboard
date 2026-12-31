@@ -10,7 +10,7 @@ Install Node.js 24 with npm. Unzip the archive, open Terminal, type `cd `, drag 
 node serve.mjs
 ```
 
-Open http://localhost:3000/ for the dashboard or http://localhost:3000/tv for the TV view. The TV route also accepts /display. Press Control-C to stop. The included Node adapter runs the prebuilt server, including the /api/ routes and /weather.svg. No npm install is needed for this quick start.
+Open http://localhost:3000/ for the dashboard or http://localhost:3000/tv for the TV view. The TV route also accepts /display. Press Control-C to stop. The included Node adapter runs the prebuilt server, including the /api/ routes and /weather.svg. No npm install is needed for the main dashboard. The companion must be built first (see below).
 
 For the optional companion service, open another Terminal in the same folder and run `node serve.mjs feed`. Open http://localhost:3001/app for the layered viewer, /app/data.json for data or /dr-display/1.png for the image. Live predictions need internet access. Individual upstream services may be closed, delayed or rate limited.
 
@@ -29,10 +29,21 @@ The main project has no npm dependencies or original lockfile. Its npm run dev c
 
 * No passwords or API keys are required for anonymous access. No credentials are bundled. TFL_APP_KEY is optional for TfL Unified API fallback requests. Set it as a server secret on each service if you have a TfL subscription. For local use put TFL_APP_KEY= followed by your value in an untracked file outside the project and run `node --env-file=/path/to/private.env serve.mjs`. Append feed for the companion. Never put it in HTML or commit the file.
 * HOST defaults to 127.0.0.1 and PORT defaults to 3000 or 3001 in serve.mjs. London time and the stations are configured in source.
-* The companion uses the existing public dashboard as a fallback. For an independent deployment replace https://morning-departures-london.raelone.chatgpt.site in morning-display-feed/worker/index.mjs with your main HTTPS origin, without a trailing slash, then rebuild the companion.
+* The companion falls back to the main dashboard through the `DASHBOARD` service binding in its wrangler.jsonc. Run locally, it has no fallback.
 * Each .openai/hosting.json identifies the original Sites project. These IDs grant no access. For new Sites projects use the new IDs before rebuilding. The sync-source scripts are original hosting helpers and are unnecessary for local use or Node hosting.
 
-## Deploy
+## Deploy to Cloudflare Workers
+
+Connect this repository twice in Workers Builds, main dashboard first. Each uses build command `npm run build` and deploy command `npx wrangler deploy`.
+
+| Worker name | Root directory |
+| --- | --- |
+| morning-dashboard | morning-departures |
+| morning-display-feed | morning-display-feed |
+
+The companion's build output is not committed. Build it before running it locally.
+
+## Deploy elsewhere
 
 On a Node 24 web host, upload the extracted root including both dist directories and serve.mjs. Set HOST to 0.0.0.0 and use the provider's PORT. Start the main service with `node serve.mjs`. Enable HTTPS, allow outbound HTTPS, and check / and /tv. Use a second service with the same root and `node serve.mjs feed` if needed. Give each its own origin and route all paths to the corresponding process. Disable proxy caching for live responses and allow enough time for upstream requests. These endpoints are public by default. Use host-level rate limits to manage traffic.
 

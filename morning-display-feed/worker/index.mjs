@@ -8,8 +8,8 @@ let loading,snapshot;
 async function readFeed(key,env){
  try{return await loadFeed(key,fetch,env.TFL_APP_KEY)}
  catch(error){
-  if(!['brixton','elephant','farringdon'].includes(key))throw error;
-  const response=await fetch('https://morning-departures-london.raelone.chatgpt.site/api/'+key,{signal:AbortSignal.timeout(5000)});
+  if(!env.DASHBOARD||!['brixton','elephant','farringdon'].includes(key))throw error;
+  const response=await env.DASHBOARD.fetch('https://dashboard/api/'+key,{signal:AbortSignal.timeout(5000)});
   if(!response.ok)throw error;
   const board=await response.json();
   if(!Array.isArray(board.services)||!Number.isFinite(Date.parse(board.generatedAt)))throw error;
