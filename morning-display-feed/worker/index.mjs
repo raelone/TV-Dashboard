@@ -30,7 +30,7 @@ async function image(env){
  })();try{return await generating;}finally{generating=null;}
 }
 async function appData(env){
- if(snapshot&&Date.now()-snapshot.time<50000)return snapshot.body;
+ if(snapshot&&Date.now()-snapshot.time<12000)return snapshot.body;
  await refreshFeeds(env);
  const time=Date.now();
  const feeds={weather:state.weather};
@@ -46,7 +46,7 @@ async function appData(env){
    feeds[key]={source,generatedAt,services};
   }
  }
- const body=JSON.stringify({version:1,generatedAt:new Date(time).toISOString(),timezone:'Europe/London',refreshSeconds:55,background:BACKGROUND_PATH,feeds,errors});
+ const body=JSON.stringify({version:1,generatedAt:new Date(time).toISOString(),timezone:'Europe/London',refreshSeconds:15,background:BACKGROUND_PATH,feeds,errors});
  snapshot={time,body};
  return body;
 }
@@ -65,7 +65,7 @@ export default {
    try{const bytes=await image(env);return new Response(request.method==='HEAD'?null:bytes,{headers:{'content-type':'image/png','cache-control':'no-store, max-age=0','x-content-type-options':'nosniff','x-data-refreshed-at':cachedImage.dataRefreshedAt,'x-image-generated-at':cachedImage.generatedAt,'x-feed-status':keys.map(k=>k+'='+(errors[k]||!state[k]?'unavailable':Date.now()-Date.parse(state[k].generatedAt)>120000?'stale':'ok')).join(',')}});}catch(error){console.error('Image renderer failed',error?.message);return new Response('Image generation temporarily unavailable',{status:503,headers:{'cache-control':'no-store'}});}
   }
   if(url.pathname==='/health')return Response.json({generatedAt:cachedImage?new Date(cachedImage.time).toISOString():null,feeds:Object.fromEntries(keys.map(k=>[k,{available:!!state[k],error:!!errors[k],generatedAt:state[k]?.generatedAt||null}]))},{headers:{'cache-control':'no-store'}});
-  if(['/','/dr-display','/dr-display/'].includes(url.pathname))return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DR.Display · Morning Dashboard</title><style>body{margin:30px;background:#091722;color:#f3f8fc;font:18px Arial}img{width:100%;height:auto}p{line-height:1.6}</style><h1>Morning Dashboard · DR.Display</h1><p>Image format: PNG. Base directory: <strong>/dr-display/</strong>. Image sequence: <strong>1.png</strong> only. DR.Display reloads the server every 60 seconds. Each image request updates the data before rendering. This browser preview requests a fresh frame every 55 seconds. Leave username and password blank in Apple TV Settings → Apps → DR.Display.</p><img id="board" alt="Live morning transport dashboard" src="/dr-display/1.png"><script>setInterval(function(){document.getElementById("board").src="/dr-display/1.png?t="+Date.now();},55000);</script></html>',{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store'}});
+  if(['/','/dr-display','/dr-display/'].includes(url.pathname))return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DR.Display · Morning Dashboard</title><style>body{margin:30px;background:#091722;color:#f3f8fc;font:18px Arial}img{width:100%;height:auto}p{line-height:1.6}</style><h1>Morning Dashboard · DR.Display</h1><p>Image format: PNG. Base directory: <strong>/dr-display/</strong>. Image sequence: <strong>1.png</strong> only. DR.Display reloads the server every 60 seconds. Each image request updates the data before rendering. This browser preview requests a fresh frame every 15 seconds. Leave username and password blank in Apple TV Settings → Apps → DR.Display.</p><img id="board" alt="Live morning transport dashboard" src="/dr-display/1.png"><script>setInterval(function(){document.getElementById("board").src="/dr-display/1.png?t="+Date.now();},15000);</script></html>',{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store'}});
   return new Response('Not found',{status:404,headers:{'cache-control':'no-store'}});
  }
 };

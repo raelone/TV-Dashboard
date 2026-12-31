@@ -9,7 +9,7 @@ test('Image board uses northbound fields without excluding arrivals or destinati
  assert.equal(isNorthboundBrixton({line:'windrush',platform:'Northbound - Platform 1'}),false);
 });
 test('DR.Display setup loads without credentials and tells the player to leave them blank',async()=>{
- const response=await worker.fetch(new Request('https://example.com/dr-display/'),{});assert.equal(response.status,200);assert.equal(response.headers.get('www-authenticate'),null);const html=await response.text();assert.match(html,/Leave username and password blank/);assert.match(html,/55000/);assert.match(html,/data before rendering/);
+ const response=await worker.fetch(new Request('https://example.com/dr-display/'),{});assert.equal(response.status,200);assert.equal(response.headers.get('www-authenticate'),null);const html=await response.text();assert.match(html,/Leave username and password blank/);assert.match(html,/15000/);assert.match(html,/data before rendering/);
 });
 test('Numbered PNG is returned anonymously without any display secrets',async()=>{
  const previousFetch=globalThis.fetch,previousFont=globalThis.FONT_BASE64;

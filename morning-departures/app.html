@@ -52,7 +52,7 @@ function normalizeTfL(key,rows){
  if(key==='status')return {source:'TfL',generatedAt:fetchedAt,fetchedAt,lines:rows.map(l=>({id:l.id,name:l.name,statuses:(l.lineStatuses||[]).map(s=>({description:s.statusSeverityDescription,severity:s.statusSeverity,reason:s.reason||''}))}))};
  return {source:'TfL',fetchedAt,generatedAt:rows.reduce((latest,r)=>r.timestamp&&r.timestamp>latest?r.timestamp:latest,'')||fetchedAt,services:rows.map(r=>({id:r.id,vehicleId:r.vehicleId,line:r.lineId,lineName:r.lineName,destination:r.destinationName||r.towards||'Destination unconfirmed',destinationId:r.destinationNaptanId,platform:r.platformName||'',direction:r.direction||'',scheduled:r.scheduledArrival||r.scheduledDeparture,expected:r.expectedArrival||r.scheduledArrival||r.scheduledDeparture,cancelled:r.isCancelled===true||r.cancelled===true,status:r.status&&r.status.status||r.status||'',location:r.currentLocation||'',towards:r.towards||''}))};
 }
-const REFRESH_MS=55000, apiRetryAt={};
+const REFRESH_MS=15000, apiRetryAt={};
 async function fetchTimed(url,options={},timeout=15000){
  const controller=typeof AbortController==='function'?new AbortController():null;
  let timer;const deadline=new Promise((_,reject)=>{timer=setTimeout(()=>{if(controller)controller.abort();reject(Error('Connection timed out'));},timeout);});

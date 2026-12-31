@@ -63,7 +63,7 @@ function tick(){
   if(document.activeElement!==message)message.focus();
   return;
  }
- if(!loading&&Date.now()>=next){next=Date.now()+55000;update()}
+ if(!loading&&Date.now()>=next){next=Date.now()+15000;update()}
  render();
 }
 function resume(){

@@ -21,7 +21,7 @@ function board(failServer=[]){
  }});vm.runInContext(script,context);return {context,node,requests,intervals};
 }
 test('Healthy dashboard feeds load from the same origin without cross-origin dependencies',async()=>{
- const {requests,intervals}=board();await new Promise(r=>setImmediate(r));assert.equal(requests.length,8);assert.ok(requests.every(r=>r.url.startsWith('/api/')));assert.ok(intervals.includes(55000));assert.ok(!intervals.includes(30000));
+ const {requests,intervals}=board();await new Promise(r=>setImmediate(r));assert.equal(requests.length,8);assert.ok(requests.every(r=>r.url.startsWith('/api/')));assert.ok(intervals.includes(15000));assert.ok(!intervals.includes(30000));
 });
 test('A failed same-origin feed can recover through the supported credential-free TfL API',async()=>{
  const {requests,node}=board(['denmark']);await new Promise(r=>setImmediate(r));const direct=requests.filter(r=>r.url.startsWith('https://api.tfl.gov.uk/'));assert.equal(direct.length,1);assert.equal(direct[0].options.mode,'cors');assert.equal(direct[0].options.credentials,'omit');assert.match(node('#denmark [data-body], #denmark [data-content]').innerHTML,/Dalston Junction/);

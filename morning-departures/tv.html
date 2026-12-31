@@ -121,6 +121,6 @@ fit();clock();['rail','brixton','denmark','farringdon','elephant','pomfret','jun
 window.addEventListener('resize',fit);window.addEventListener('online',refresh);document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh();});document.addEventListener('keydown',function(e){if(e.keyCode===70)fullscreen();if(e.keyCode===82)refresh();});el('refresh').addEventListener('click',refresh);el('fullscreen').addEventListener('click',fullscreen);
 // Display mode is suitable for players that keep the page running in a WebView.
 var displayMode=/\/display\/?$/.test(window.location.pathname)||/[?&]display=1/.test(window.location.search);if(displayMode)el('screen').className='no-controls';
-setInterval(function(){if(!document.hidden||displayMode)refresh();},55000);setInterval(function(){['rail','brixton','denmark','farringdon','elephant','pomfret','junction'].forEach(render);summary();},10000);
+setInterval(function(){if(!document.hidden||displayMode)refresh();},15000);setInterval(function(){['rail','brixton','denmark','farringdon','elephant','pomfret','junction'].forEach(render);summary();},10000);
 })();
 </script><noscript>This live departure board needs JavaScript enabled.</noscript></body></html>

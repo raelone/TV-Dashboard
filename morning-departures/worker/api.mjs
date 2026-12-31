@@ -84,7 +84,7 @@ async function preferredFeed(key,fetcher){
  if(key==='rail')return {...parseRail(await (await responseFor(RAIL_URL,fetcher,'text/html')).text()),source:'National Rail'};
  if(key==='denmark')return {...parseDenmark(await (await responseFor('https://www.nationalrail.co.uk/live-trains/departures/denmark-hill/',fetcher,'text/html')).text()),source:'National Rail'};
  if(BUS_CODES[key]){
-  if(!countdownCache||Date.now()-countdownCache.time>=50000){
+  if(!countdownCache||Date.now()-countdownCache.time>=12000){
    if(!countdownPending)countdownPending=(async()=>{const url='https://countdown.api.tfl.gov.uk/interfaces/ura/instant_V1?StopCode1=71803,48133&ReturnList=StopPointName,StopCode1,LineName,DestinationText,EstimatedTime';const text=await (await responseFor(url,fetcher,'text/plain')).text();parseCountdown(text,BUS_CODES[key]);countdownCache={text,time:Date.now()};})();
    try{await countdownPending;}finally{countdownPending=null;}
   }
@@ -122,7 +122,7 @@ export default {
   const key=url.pathname.slice(5);if(key!=='rail'&&!SOURCES[key])return Response.json({error:'Unknown feed'},{status:404});
   try{
    const cached=feedCache.get(key);if(cached&&cached.expires>Date.now())return Response.json(cached.value,{headers:{'cache-control':'public, max-age=0','x-content-type-options':'nosniff'}});
-   const result=await loadFeed(key,fetch,env?.TFL_APP_KEY);feedCache.set(key,{value:result,expires:Date.now()+50000});return Response.json(result,{headers:{'cache-control':'public, max-age=50','x-content-type-options':'nosniff'}});
+   const result=await loadFeed(key,fetch,env?.TFL_APP_KEY);feedCache.set(key,{value:result,expires:Date.now()+12000});return Response.json(result,{headers:{'cache-control':'public, max-age=12','x-content-type-options':'nosniff'}});
   }catch(error){console.error('Live feed failed',key,error?.status||'Source unavailable');return Response.json({error:'Live feed temporarily unavailable',code:error?.status===429?'rate_limited':'source_unavailable',retryAfterSeconds:error?.retryAfterSeconds||55,source:key==='rail'?'National Rail':'TfL'},{status:503,headers:{'cache-control':'no-store','retry-after':String(error?.retryAfterSeconds||55)}});}
  }
 };

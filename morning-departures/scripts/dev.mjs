@@ -16,7 +16,7 @@ http.createServer(async(req,res)=>{
     const path = new URL(req.url,'http://localhost').pathname;
     if (path.startsWith('/api/')) {
       const key=path.slice(5);let item=memo.get(key);
-      if (!item || Date.now()-item.time>20000) {const value=await loadFeed(key,transport);if(!value){res.writeHead(404).end();return;} item={value,time:Date.now()};memo.set(key,item);}
+      if (!item || Date.now()-item.time>12000) {const value=await loadFeed(key,transport);if(!value){res.writeHead(404).end();return;} item={value,time:Date.now()};memo.set(key,item);}
       res.writeHead(200,{'content-type':'application/json'}).end(JSON.stringify(item.value));return;
     }
     const tv=['/tv','/tv/','/display','/display/'].includes(path);

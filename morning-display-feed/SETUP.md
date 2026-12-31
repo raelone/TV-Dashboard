@@ -2,7 +2,7 @@
 
 ## Samsung browser: ready now
 
-Open https://morning-departures-london.raelone.chatgpt.site/tv; no sign-in is required. Choose 16:9 / Fit to Screen in the TV picture settings and keep browser zoom at 100%. The page scales to HD, Full HD or 4K, keeps all eight boxes on screen and refreshes every 55 seconds. A 16:9 canvas is centred if browser controls reduce the usable area.
+Open https://morning-departures-london.raelone.chatgpt.site/tv; no sign-in is required. Choose 16:9 / Fit to Screen in the TV picture settings and keep browser zoom at 100%. The page scales to HD, Full HD or 4K, keeps all eight boxes on screen and refreshes every 15 seconds. A 16:9 canvas is centred if browser controls reduce the usable area.
 
 ## DR.Display on Apple TV
 
@@ -14,7 +14,7 @@ The source loader uses TfL's published station/status data and Countdown bus ser
 
 ### Refresh timing
 
-Keep DR.Display's server reload at **one minute**, its minimum. Each image GET waits for all source-refresh attempts to complete, then creates and sends the PNG. This synchronizes image generation with that request's data update, without guessing the phase of the app's minute timer. Source caches expire within 50 seconds and the browser preview requests a new image every **55 seconds**. External source timestamps are printed on the image; failed or stale sources remain clearly labelled.
+Keep DR.Display's server reload at **one minute**, its minimum. Each image GET waits for all source-refresh attempts to complete, then creates and sends the PNG. This synchronizes image generation with that request's data update, without guessing the phase of the app's minute timer. Source caches expire within 50 seconds and the browser preview requests a new image every **15 seconds**. External source timestamps are printed on the image; failed or stale sources remain clearly labelled.
 
 ### Optional TfL fallback key
 

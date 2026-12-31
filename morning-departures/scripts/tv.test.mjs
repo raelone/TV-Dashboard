@@ -23,14 +23,14 @@ function launch({width=1920,height=1080,path='/tv',fail=false,abortOnce='',hangO
 test('All eight boards fit 720p, 1080p and 4K without changing the 16:9 canvas',()=>{
  assert.equal((html.match(/<section class="card /g)||[]).length,8);for(const [width,height,scale] of [[1280,720,2/3],[1920,1080,1],[3840,2160,2],[1920,1200,1]]){const {node}=launch({width,height});assert.equal(node('screen').style.transform,'scale('+scale+')');assert.equal(node('screen').style.top,((height-1080*scale)/2)+'px');}assert.equal(36+88+14+870+12+24+36,1080);assert.equal(48+3*461+441+48,1920);
 });
-test('TV mode keeps directions and refreshes every 55 seconds',()=>{
- const {node,requests,intervals}=launch();assert.match(node('south-body').innerHTML,/Sutton/);assert.doesNotMatch(node('south-body').innerHTML,/Luton/);assert.match(node('north-body').innerHTML,/Luton/);assert.match(node('denmark-body').innerHTML,/Dalston/);assert.doesNotMatch(node('denmark-body').innerHTML,/Clapham/);assert.match(node('brixton-body').innerHTML,/Brixton/);assert.match(node('brixton-body').innerHTML,/Walthamstow Central/);assert.doesNotMatch(node('brixton-body').innerHTML,/Southbound test/);assert.equal((node('brixton-body').innerHTML.match(/class="departure"/g)||[]).length,2);assert.equal(requests.length,8);assert.ok(intervals.some(i=>i.delay===55000));
+test('TV mode keeps directions and refreshes every 15 seconds',()=>{
+ const {node,requests,intervals}=launch();assert.match(node('south-body').innerHTML,/Sutton/);assert.doesNotMatch(node('south-body').innerHTML,/Luton/);assert.match(node('north-body').innerHTML,/Luton/);assert.match(node('denmark-body').innerHTML,/Dalston/);assert.doesNotMatch(node('denmark-body').innerHTML,/Clapham/);assert.match(node('brixton-body').innerHTML,/Brixton/);assert.match(node('brixton-body').innerHTML,/Walthamstow Central/);assert.doesNotMatch(node('brixton-body').innerHTML,/Southbound test/);assert.equal((node('brixton-body').innerHTML.match(/class="departure"/g)||[]).length,2);assert.equal(requests.length,8);assert.ok(intervals.some(i=>i.delay===15000));
 });
 test('Aborted TV requests recover and do not permanently lock a feed as pending',()=>{
- const {node,requests,intervals}=launch({abortOnce:'/api/denmark'});assert.match(node('denmark-body').innerHTML,/Dalston/);intervals.find(i=>i.delay===55000).fn();assert.equal(requests.filter(u=>u==='/api/denmark').length,2);
+ const {node,requests,intervals}=launch({abortOnce:'/api/denmark'});assert.match(node('denmark-body').innerHTML,/Dalston/);intervals.find(i=>i.delay===15000).fn();assert.equal(requests.filter(u=>u==='/api/denmark').length,2);
 });
 test('A missing TV network callback is released by the watchdog before the next refresh',()=>{
- const {node,requests,intervals,timers}=launch({hangOnce:'/api/denmark'});const watchdog=timers.find(t=>t.active&&t.delay===20000);assert.ok(watchdog);watchdog.fn();assert.match(node('denmark-body').innerHTML,/Dalston/);intervals.find(i=>i.delay===55000).fn();assert.equal(requests.filter(u=>u==='/api/denmark').length,2);
+ const {node,requests,intervals,timers}=launch({hangOnce:'/api/denmark'});const watchdog=timers.find(t=>t.active&&t.delay===20000);assert.ok(watchdog);watchdog.fn();assert.match(node('denmark-body').innerHTML,/Dalston/);intervals.find(i=>i.delay===15000).fn();assert.equal(requests.filter(u=>u==='/api/denmark').length,2);
 });
 test('Display mode hides controls and source failures stay visible',()=>{
  const {node}=launch({path:'/display',fail:true});assert.equal(node('screen').className,'no-controls');assert.match(node('south-body').innerHTML,/unavailable/);assert.match(node('connection').innerHTML,/attention/);

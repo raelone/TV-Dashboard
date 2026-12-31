@@ -9,7 +9,7 @@ This separate image-only Site generates a genuine 1920×1080 PNG showing all eig
 - Server directory: `https://morning-departures-image-feed.raelone.chatgpt.site/dr-display/`
 - Image: `1.png`; one image in the sequence.
 - Image format: PNG, if the app asks for an extension.
-- DR.Display server reload: one minute, its minimum interval. The browser preview refreshes every 55 seconds.
+- DR.Display server reload: one minute, its minimum interval. The browser preview refreshes every 15 seconds.
 - Username and password: leave both blank. No sign-in is required.
 - Apple TV: Settings → Apps → DR.Display. Set the Samsung picture to 16:9 / Fit to Screen.
 
@@ -17,7 +17,7 @@ Both the TV dashboard and this separate image Site are public at the user’s re
 
 ## Data and runtime
 
-The Worker uses HTTP requests and pure JavaScript PNG/font rendering. Preferred sources are National Rail's published boards, TfL Countdown for buses, and the data published within TfL station/status pages. This avoids dependence on shared Unified API server quotas. An optional `TFL_APP_KEY` enables the Unified API fallback if a preferred source is unavailable. Failures and stale data are labelled on the frame. Public source data is cached for at most 50 seconds, below the web preview's 55-second refresh and DR.Display's 60-second minimum.
+The Worker uses HTTP requests and pure JavaScript PNG/font rendering. Preferred sources are National Rail's published boards, TfL Countdown for buses, and the data published within TfL station/status pages. This avoids dependence on shared Unified API server quotas. An optional `TFL_APP_KEY` enables the Unified API fallback if a preferred source is unavailable. Failures and stale data are labelled on the frame. Public source data is cached for at most 50 seconds, below the web preview's 15-second refresh and DR.Display's 60-second minimum.
 
 Every PNG response includes `X-Data-Refreshed-At`, `X-Image-Generated-At` and `X-Feed-Status`. These describe the actual frame and its refresh, rather than the state of a potentially different server isolate. HEAD requests check image availability without a second source refresh. Responses disable downstream image caching. No secrets are stored in source or emitted to logs.
 
