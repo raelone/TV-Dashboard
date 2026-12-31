@@ -1,0 +1,1 @@
+{"name":"morning-departures","private":true,"type":"module","scripts":{"dev":"node scripts/dev.mjs","build":"node scripts/build.mjs","test":"node --test scripts/board.test.mjs scripts/client.test.mjs scripts/tv.test.mjs"}}

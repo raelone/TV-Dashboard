@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#091722"><title>Morning Dashboard · TV</title><link rel="icon" href="/favicon.svg">
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050e16;color:#f3f8fc;font-family:Arial,Helvetica,sans-serif}#screen{position:absolute;width:1920px;height:1080px;transform-origin:0 0;-webkit-transform-origin:0 0;background:#091722;padding:36px 48px}.heading{height:88px;position:relative}.title{font-size:34px;font-weight:700;letter-spacing:-.7px;margin:0;padding-top:2px}.tagline{font-size:20px;color:#acc0ce;margin-top:10px}.clockbox{position:absolute;right:0;top:-6px;text-align:right}.clock{font-size:56px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-1.6px}.date{font-size:19px;margin-top:6px;color:#acc0ce}.sun{display:inline-block;color:#f4bd55;font-size:34px;margin-right:12px}.board{position:relative;height:870px;margin-top:14px}.card{position:absolute;width:441px;background:#112635;border:1px solid #2b4252;border-top:0;border-radius:12px;overflow:hidden;height:420px}.col0{left:0}.col1{left:461px}.col2{left:922px}.col3{left:1383px}.row0{top:0;height:413px}.row1{top:433px;height:437px}.card-head{padding:12px 20px 11px;height:91px;border-bottom:1px solid #263c4c}.mode{font-size:14px;color:#a8becc;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:6px}.card h2{font-size:27px;font-weight:700;letter-spacing:-.55px;line-height:1.1;margin:0 0 6px;white-space:nowrap}.subtitle{font-size:18px;color:#bcd0de;line-height:1.2}.body{padding:0 20px}.status{padding:10px 0 5px;font-size:18px;line-height:1.15;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.good{color:#83e4b4}.warning{color:#ffce7f}.unavailable{color:#b7c8d4}.departure{position:relative;padding:11px 75px 10px 0;border-bottom:1px solid #294050;min-height:57px}.departure:last-child{border-bottom:0}.destination{font-size:23px;font-weight:600;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{font-size:16px;line-height:1.15;color:#b7cbd9;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.count{position:absolute;right:0;top:10px;text-align:left;min-width:73px;font-size:33px;font-weight:700;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}.unit{font-size:17px;font-weight:400;color:#b7cbd9;margin-left:4px}.due{font-size:inherit;color:#83e4b4}.scheduled{font-size:16px;font-weight:400;color:#b7cbd9;margin-top:5px}.cancelled{font-size:17px;color:#ffb0b8}.card-foot{position:absolute;bottom:0;left:0;right:0;background:#0e2130;border-top:1px solid #294050;padding:7px 20px;font-size:15px;color:#abc0ce;height:33px;white-space:nowrap}.source{float:right;color:#abc0ce}.stale{color:#ffce7f}.empty{padding:22px 0;font-size:19px;line-height:1.45;color:#b7cbd9}.empty strong{display:block;font-size:22px;color:#edf5fa;margin-bottom:8px}.group{margin:5px -10px 0;padding:2px 10px 0 6px;border-left:4px solid;height:88px}#elephant .group{height:95px}.group-heading{font-size:18px;font-weight:700;line-height:1.15;white-space:nowrap}.group-status{float:right;font-size:16px;font-weight:400;max-width:45%;overflow:hidden;text-overflow:ellipsis}.swatch{display:inline-block;vertical-align:middle;width:5px;height:17px;margin-right:7px;border-radius:2px}.group .departure{min-height:31px;padding:5px 80px 4px 0}.group:not(:last-child) .departure:last-child{border-bottom:1px solid #294050}.group .destination{font-size:20px;line-height:1.05}.group .meta{display:none}.group .count{min-width:63px;font-size:25px;top:2px}.group .unit{font-size:15px}.group .scheduled{display:none}.group .empty{font-size:17px;padding:12px 0}.group .empty strong{font-size:17px}.bus .departure{padding-top:12px;padding-left:70px;min-height:59px}.route{position:absolute;left:0;top:12px;width:60px;font-size:24px;line-height:34px;background:#cc3333;color:#fff;text-align:center;font-weight:700;white-space:nowrap}.bus .destination{font-size:21px;line-height:34px}.bus .meta{display:none}.bottom{position:relative;height:24px;line-height:24px;margin-top:12px;font-size:17px;color:#acc0ce;white-space:nowrap;overflow:hidden}.connection{float:right;margin-left:20px}.footer-dot{display:inline-block;width:8px;height:8px;background:#83e4b4;border-radius:50%;margin-right:7px}.screen-actions{position:absolute;top:1021px;left:770px;z-index:2;display:flex;gap:10px}.screen-actions a,.screen-actions button{font:18px Arial,sans-serif;border:1px solid #3a5568;border-radius:6px;background:#142e41;color:#c9dce9;padding:9px 14px;text-decoration:none;cursor:pointer}.screen-actions a:focus,.screen-actions button:focus{outline:3px solid #f4bd55}.screen-actions{opacity:0;transition:opacity .2s}.screen-actions:focus-within,.screen-actions:hover{opacity:1}.no-controls .screen-actions{display:none}#startup{position:absolute;left:0;right:0;bottom:4px;color:#ffce7f;font-size:18px;text-align:center}
+#farringdon .mode{letter-spacing:0;font-size:12px}.departure.shortDelay{background:#c6cb40}.departure.longDelay{background:#c0334d}.departure.cancelledRow{background:#c0334d}
+.departure.shortDelay,.departure.longDelay,.departure.cancelledRow{color:#172838;border-color:#abb5be}
+.departure.shortDelay *:not(.route){color:#172838}
+.departure.longDelay,.departure.cancelledRow,.departure.longDelay *:not(.route),.departure.cancelledRow *:not(.route){color:#fff;font-weight:700}
+.departure.cancelledRow .destination{text-decoration:line-through}
+.departure.cancelledRow,.departure.longDelay{padding-right:95px}.warning,.stale{background:#ffce7f}.unavailable{background:#b7c8d4}.suspended{background:#c6cb40}
+.warning,.unavailable,.suspended,.stale{padding:0 5px;color:#112635}.card-foot .stale{color:#0e2130}
+.route[data-route="45"]{background:#0055b8}.route[data-route="345"]{background:#007a43}
+.card:before{content:"";display:block;height:8px;flex:none;background:#e9418b}
+#farringdon:before{background:linear-gradient(to right,#ffc80a 33.333%,#f589a6 33.333%,#f589a6 66.667%,#9b0058 66.667%)}
+#elephant:before{background:linear-gradient(to right,#b26300 50%,#000 50%)}
+#brixton:before{background:#039be5}
+#junction:before,#pomfret:before{background:#dc241f}
+#denmark:before{background:#ee7c0e}
+.card:not(#north):not(#south):not(.bus) .body>.departure .destination{padding-top:7px}.line-badge{padding:1px 8px;border-radius:6px;color:#112635;font-weight:700}.line-badge.circle{background:#ffc80a}.line-badge.hammersmith-city{background:#f589a6}.line-badge.metropolitan{background:#ea54ac}.line-badge.northern{background:#000;color:white}.line-badge.bakerloo{background:#edaa66}.group.circle{border-left-color:#ffc80a}.group.hammersmith-city{border-left-color:#f589a6}.group.metropolitan{border-left-color:#ea54ac}.group.northern{border-left:6px solid #000;margin-left:-12px}.group.bakerloo{border-left-color:#edaa66}.line-badge.victoria{background:#39b8ed}.line-badge.windrush{background:#ff9642}.single-line{margin:5px -10px 0;padding:2px 10px 0 6px;border-left:4px solid #39b8ed}#denmark .single-line{border-color:#ff9642}#brixton .scheduled{display:none}#brixton .count{top:6px}.digits{display:inline-block;width:2ch;text-align:right;letter-spacing:0}.due{padding-left:1ch}.when{min-width:65px}.count{min-width:82px}.full-stop{background:#c0334d;color:#fff;font-weight:700;padding:1px 5px}.stamp{display:inline-block;position:relative}.clock{display:block}.clockbox{text-align:right}.clockbox .date{margin-top:13px}#seconds{position:absolute;width:8px;height:8px;bottom:-7px;margin-left:-4px;border-radius:50%;background:currentColor}.forecast img{display:block;width:100%}.heading .title{padding-top:9px}.forecast{position:absolute;left:402px;top:-36px;width:1190px}.heading .clockbox{top:-14px}.clockbox .date{font-size:17px}</style></head><body>
+<div id="screen">
+<header class="heading"><h1 class="title">Morning Dashboard</h1><a class="forecast" href="https://open-meteo.com/" title="Open-Meteo / BBC Weather"><img id="weather" alt="London weather forecast, 06:00 to 21:00" ></a><div class="clockbox"><div class="stamp"><span id="clock" class="clock">--:--</span><i id="seconds"></i></div><div id="date" class="date">London time</div></div></header>
+<nav class="screen-actions" aria-label="Display controls"><button id="fullscreen" type="button">Full screen</button><button id="refresh" type="button">Refresh</button><a href="/">Standard view</a></nav>
+<main class="board" aria-label="Live departure boards">
+<section class="card col0 row0" id="north"><div class="card-head"><div class="mode">THAMESLINK</div><h2>Loughborough Junction</h2><div class="subtitle">Northbound</div></div><div class="body" id="north-body"></div><div class="card-foot" id="north-foot">Connecting to National Rail…</div></section>
+<section class="card col1 row0" id="farringdon"><div class="card-head"><div class="mode">CIRCLE - HAMMERSMITH &amp; CITY - METROPOLITAN</div><h2>Farringdon</h2><div class="subtitle">Westbound</div></div><div class="body" id="farringdon-body"></div><div class="card-foot" id="farringdon-foot">Connecting to TfL…</div></section>
+<section class="card col2 row0" id="brixton"><div class="card-head"><div class="mode">VICTORIA</div><h2>Brixton</h2><div class="subtitle">Northbound</div></div><div class="body" id="brixton-body"></div><div class="card-foot" id="brixton-foot">Connecting to TfL…</div></section>
+<section class="card col3 row0 bus" id="junction"><div class="card-head"><div class="mode">BUS</div><h2>Bus to Brixton</h2><div class="subtitle">Stop B</div></div><div class="body" id="junction-body"></div><div class="card-foot" id="junction-foot">Connecting to TfL…</div></section>
+<section class="card col0 row1" id="south"><div class="card-head"><div class="mode">THAMESLINK</div><h2>Loughborough Junction</h2><div class="subtitle">Southbound</div></div><div class="body" id="south-body"></div><div class="card-foot" id="south-foot">Connecting to National Rail…</div></section>
+<section class="card col1 row1" id="elephant"><div class="card-head"><div class="mode">BAKERLOO - NORTHERN</div><h2>Elephant &amp; Castle</h2><div class="subtitle">Tube</div></div><div class="body" id="elephant-body"></div><div class="card-foot" id="elephant-foot">Connecting to TfL…</div></section>
+<section class="card col2 row1" id="denmark"><div class="card-head"><div class="mode">WINDRUSH</div><h2>Denmark Hill</h2><div class="subtitle">Eastbound</div></div><div class="body" id="denmark-body"></div><div class="card-foot" id="denmark-foot">Connecting to TfL…</div></section>
+<section class="card col3 row1 bus" id="pomfret"><div class="card-head"><div class="mode">BUS</div><h2>Bus to Camberwell</h2><div class="subtitle">Stop F</div></div><div class="body" id="pomfret-body"></div><div class="card-foot" id="pomfret-foot">Connecting to TfL…</div></section>
+</main><footer class="bottom"><span class="connection" id="connection">Connecting to live feeds</span><a style="color:inherit;float:right" href="https://open-meteo.com/">Open-Meteo / BBC Weather</a></footer><div id="startup"></div>
+</div>
+<script>
+(function(){
+'use strict';
+var DESIGN_WIDTH=1920,DESIGN_HEIGHT=1080;
+var data={},errors={},pending={},retryAt={},lastRefresh=0;
+var keys=['rail','brixton','denmark','farringdon','elephant','pomfret','junction','status'];
+var paths={brixton:'StopPoint/940GZZLUBXN/Arrivals',denmark:'StopPoint/910GDENMRKH/Arrivals',farringdon:'StopPoint/940GZZLUFCN/Arrivals',elephant:'StopPoint/940GZZLUEAC/Arrivals',pomfret:'StopPoint/490011090E/Arrivals',junction:'StopPoint/490011090S/Arrivals',status:'Line/victoria,circle,hammersmith-city,metropolitan,northern,bakerloo,windrush/Status?detail=true'};
+var names={victoria:'Victoria',windrush:'Windrush',circle:'Circle','hammersmith-city':'Hammersmith & City',metropolitan:'Metropolitan',northern:'Northern',bakerloo:'Bakerloo'};
+var colors={victoria:'#39b8ed',windrush:'#ef705b',circle:'#ffc80a','hammersmith-city':'#f589a6',metropolitan:'#ea54ac',northern:'#000000',bakerloo:'#edaa66'};
+function el(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function clean(s){return String(s||'').replace(/ \(H(?:&|&amp;)C Line\)| Underground Station| Rail Station| \(London\)/g,'');}
+function pad(n){return n<10?'0'+n:String(n);}
+function londonParts(value){
+ var d=new Date(value);
+ try{var formatted=d.toLocaleString('en-GB',{timeZone:'Europe/London',hour12:false});var match=formatted.match(/(\d\d):(\d\d)/);if(match)return match[1]+':'+match[2];}catch(ignore){}
+ // UK summertime: last Sunday in March at 01:00 UTC to last Sunday in October at 01:00 UTC.
+ var y=d.getUTCFullYear(),march=new Date(Date.UTC(y,2,31)),october=new Date(Date.UTC(y,9,31));
+ var start=Date.UTC(y,2,31-march.getUTCDay(),1),end=Date.UTC(y,9,31-october.getUTCDay(),1);
+ var uk=new Date(d.getTime()+((d.getTime()>=start&&d.getTime()<end)?3600000:0));return pad(uk.getUTCHours())+':'+pad(uk.getUTCMinutes());
+}
+function fit(){var w=window.innerWidth||document.documentElement.clientWidth,h=window.innerHeight||document.documentElement.clientHeight;var scale=Math.min(w/DESIGN_WIDTH,h/DESIGN_HEIGHT);var s=el('screen');s.style.transform='scale('+scale+')';s.style.webkitTransform=s.style.transform;s.style.left=((w-DESIGN_WIDTH*scale)/2)+'px';s.style.top=((h-DESIGN_HEIGHT*scale)/2)+'px';}
+function clock(){var stamp=new Date();el('seconds').style.left=stamp.getSeconds()/60*100+'%';el('clock').textContent=londonParts(stamp.getTime());try{el('date').textContent=new Date().toLocaleDateString('en-GB',{timeZone:'Europe/London',weekday:'long',day:'numeric',month:'long'});}catch(ignore){el('date').textContent='London time';}}
+function empty(title,detail){return '<div class="empty"><strong>'+esc(title)+'</strong>'+esc(detail||'')+'</div>';}
+function normalized(key,rows){if(!Array.isArray(rows))throw Error('Unexpected response');var stamp=new Date().toISOString();if(key==='status')return {generatedAt:stamp,lines:rows.map(function(l){return {id:l.id,statuses:(l.lineStatuses||[]).map(function(s){return {severity:s.statusSeverity,description:s.statusSeverityDescription,reason:s.reason||''};})};})};return {generatedAt:rows.reduce(function(latest,r){return r.timestamp&&r.timestamp>latest?r.timestamp:latest;},'')||stamp,services:rows.map(function(r){return {id:r.id,line:r.lineId,lineName:r.lineName,destination:r.destinationName||r.towards||'Destination unconfirmed',destinationId:r.destinationNaptanId,platform:r.platformName||'',direction:r.direction||'',scheduled:r.scheduledArrival||r.scheduledDeparture,expected:r.expectedArrival||r.scheduledArrival||r.scheduledDeparture,cancelled:r.isCancelled===true||r.cancelled===true,status:r.status&&r.status.status||r.status||''};})};}
+function rows(key){return (data[key]&&data[key].services||[]).filter(function(r){return !!notice(r)||serviceTime(r)>Date.now()-30000;}).sort(function(a,b){return serviceTime(a)-serviceTime(b);});}
+function serviceShade(r){
+ var status=String(r.status||'');
+ if(r.cancelled||/cancelled|canceled/i.test(status))return 'cancelledRow';
+ var delay=(Date.parse(r.expected||r.estimated)-Date.parse(r.scheduled))/60000;
+ if(delay>0)return delay<4?'shortDelay':'longDelay';
+ return /^(delayed|late)$/i.test(status)?'longDelay':'';
+}
+function serviceTime(r){
+ var t=Date.parse(r.expected||r.estimated||r.scheduled);
+ return isFinite(t)?t:0;
+}
+function isNorthboundBrixton(r){
+ if(r.line!=='victoria')return false;
+ var platform=String(r.platform||'').match(/\b(northbound|southbound|eastbound|westbound)\b/i);
+ return platform?platform[1].toLowerCase()==='northbound':String(r.direction||'').toLowerCase()==='northbound';
+}
+function notice(r){
+ if(serviceShade(r)==='cancelledRow')return 'Cancelled';
+ if(serviceShade(r)==='longDelay'&&!(serviceTime(r)>Date.parse(r.scheduled)))return 'Delayed';
+ return '';
+}
+function row(r,rail,bus,compact){var when=r.expected||r.estimated||r.scheduled;var minutes=Math.max(0,Math.ceil((Date.parse(when)-Date.now())/60000));var meta=rail||(r.line==='windrush'&&r.scheduled)?londonParts(r.scheduled)+(r.via?' · '+r.via:'')+(/Delay$/.test(serviceShade(r))?' · Delayed':''):'';var count=notice(r)?'<span class="cancelled">'+notice(r)+'</span>':minutes===0?'<span class="due">Due</span>':'<span class="digits">'+minutes+'</span><span class="unit">min</span>';return '<div class="departure'+(serviceShade(r)?' '+serviceShade(r):'')+'">'+(bus?'<span class="route" data-route="'+esc(String(r.lineName||r.line))+'"'+(String(r.lineName||r.line).length>3?' style="font-size:18px"':'')+'>'+esc(r.lineName||r.line.toUpperCase())+'</span>':'')+'<div class="destination">'+esc(clean(r.destination))+'</div><div class="meta">'+esc(meta)+'</div><div class="count">'+count+'<div class="scheduled">'+(when?londonParts(when):'')+'</div></div></div>';}
+function lineStatus(id){var lines=data.status&&data.status.lines||[];for(var i=0;i<lines.length;i++){if(lines[i].id===id){var list=lines[i].statuses||[],issues=list.filter(function(s){return s.severity!==10;});if(!list.length)return {text:'Status unavailable',css:'unavailable'};var stale=errors.status||Date.now()-Date.parse(data.status.generatedAt)>120000;return {text:(issues.length?issues.map(function(s){return s.description;}).join(' · '):'Good service')+(stale?' · last update':''),css:issues.some(function(s){return /^suspended$/i.test(String(s.description).trim());})?'full-stop':issues.some(function(s){return /part suspended/i.test(s.description);})?'suspended':stale?'unavailable':issues.length?'warning':'good'};}}return {text:'Status unavailable',css:'unavailable'};}
+function status(id){var s=lineStatus(id);return '<div class="group-heading"><span class="group-status '+s.css+'">'+esc(s.text)+'</span><span class="line-badge '+id+'">'+esc(names[id])+'</span></div>';}
+function group(line,list,limit,label){var s=lineStatus(line);return '<div class="group '+line+'"><div class="group-heading"><span class="group-status '+s.css+'">'+esc(s.text)+'</span>'+'<span class="line-badge '+line+'">'+esc(label||names[line])+'</span>'+'</div>'+ (list.length?list.slice(0,limit||2).map(function(r){return row(r,false,false,true);}).join(''):empty('No departures predicted'))+'</div>';}
+function foot(id,key){var d=data[key],old=d&&Date.now()-Date.parse(d.generatedAt)>120000;var label=errors[key]?(d?'Update failed · last '+londonParts(d.generatedAt):'Feed unavailable · retrying'):d?(old?'Stale data · ':'Updated ')+londonParts(d.generatedAt):'Connecting…';el(id+'-foot').innerHTML='<span class="'+(old||errors[key]?'stale':'')+'">'+esc(label)+'</span><span class="source">'+(key==='rail'||data[key]&&data[key].source==='National Rail'?'National Rail':'TfL')+'</span>';}
+function render(key){
+ if(key==='status'){['brixton','denmark','farringdon','elephant'].forEach(render);return;}
+ var list=rows(key),html='',outbound;
+ if(key==='rail'){['south','north'].forEach(function(id){var south=id==='south',trains=list.filter(function(r){return r.south===south;});el(id+'-body').innerHTML=!data.rail?empty(errors.rail?'Live departures unavailable':'Loading departures…','Will retry automatically'):trains.length?trains.slice(0,4).map(function(r){return row(r,true,false);}).join(''):empty('No departures listed','No matching trains in the current board.');foot(id,'rail');});return;}
+ if(key==='brixton')html=status('victoria');if(key==='denmark')html=status('windrush');
+ if(!data[key]||(errors[key]&&!list.length))html+=empty(errors[key]?'Live departures unavailable':'Loading departures…','Will retry automatically');
+ else if(key==='brixton'){outbound=list.filter(isNorthboundBrixton);html+=outbound.length?outbound.slice(0,3).map(function(r){return row(r,false,false);}).join(''):empty('Awaiting northbound times','TfL has no current northbound platform predictions.');}
+ else if(key==='denmark'){list=list.filter(function(r){return r.line==='windrush'&&(r.direction==='inbound'||(!r.direction&&!/Clapham Junction/i.test(r.destination)&&/Dalston|Highbury|New Cross|Shadwell|Whitechapel/i.test(r.destination)));});html+=list.length?list.slice(0,3).map(function(r){return row(r,false,false);}).join(''):empty('No eastbound trains predicted');}
+ else if(key==='farringdon'){list=list.filter(function(r){return /^Westbound/i.test(r.platform);});html=['circle','hammersmith-city','metropolitan'].map(function(line){return group(line,list.filter(function(r){return r.line===line;}));}).join('');}
+ else if(key==='elephant'){list=list.filter(function(r){return r.destinationId!=='940GZZLUEAC'&&!/^(Elephant (&|and) Castle)( Underground Station)?$/i.test(r.destination);});html=group('northern',list.filter(function(r){return r.line==='northern'&&/^Northbound/i.test(r.platform);}),2,'Northbound')+group('bakerloo',list.filter(function(r){return r.line==='bakerloo';}),2)+group('northern',list.filter(function(r){return r.line==='northern'&&/^Southbound/i.test(r.platform);}),2,'Southbound');}
+ else html=list.length?list.slice(0,4).map(function(r){return row(r,false,true);}).join(''):empty('No buses currently predicted');
+ if(key==='brixton'||key==='denmark')html='<div class="single-line">'+html+'</div>';
+ el(key+'-body').innerHTML=html;foot(key,key);
+}
+function summary(){var unavailable=keys.filter(function(k){return errors[k]||!data[k]||Date.now()-Date.parse(data[k].generatedAt)>120000;});el('connection').innerHTML='<span class="footer-dot" style="background:'+(unavailable.length?'#ffce7f':'#83e4b4')+'"></span>'+(unavailable.length?'Some feeds need attention':'Live · Refreshes every 55s');}
+function xhr(url,done){
+ var request=new XMLHttpRequest(),finished=false,timer;
+ function finish(error,value){if(finished)return;finished=true;clearTimeout(timer);done(error,value,request);}
+ try{
+  request.open('GET',url,true);request.timeout=15000;
+  request.onreadystatechange=function(){if(request.readyState!==4||finished)return;if(request.status>=200&&request.status<300){var value;try{value=JSON.parse(request.responseText);}catch(error){finish(error);return;}finish(null,value);}else finish(Error('Feed unavailable'));};
+  request.onerror=function(){finish(Error('Connection failed'));};request.ontimeout=function(){finish(Error('Connection timed out'));};request.onabort=function(){finish(Error('Connection interrupted'));};
+  timer=setTimeout(function(){finish(Error('Connection timed out'));try{request.abort();}catch(ignore){}},20000);request.send();
+ }catch(error){finish(error);}
+}
+function load(key){
+ if(pending[key])return;pending[key]=true;var finished=false;
+ function finish(error,value){if(finished)return;finished=true;pending[key]=false;if(error)errors[key]=true;else{data[key]=value;delete errors[key];}render(key);summary();if(!keys.some(function(k){return pending[k];}))clock();}
+ xhr('/api/'+key,function(error,value){if(!error){finish(null,value);return;}if(key==='rail'||retryAt[key]>Date.now()){finish(error);return;}
+  xhr('https://api.tfl.gov.uk/'+paths[key],function(apiError,rows,response){if(!apiError){try{finish(null,normalized(key,rows));}catch(e){finish(e);}return;}if(response&&response.status===429){var seconds=parseInt(response.getResponseHeader('Retry-After'),10)||60;retryAt[key]=Date.now()+Math.max(55,seconds)*1000;}finish(apiError);});
+ });
+}
+function refresh(){lastRefresh=Date.now();el('weather').src='/weather.svg?v='+Math.floor(lastRefresh/300000);keys.forEach(load);}
+function fullscreen(){var doc=document.documentElement;var method=doc.requestFullscreen||doc.webkitRequestFullscreen||doc.mozRequestFullScreen||doc.msRequestFullscreen;if(method){try{var promise=method.call(doc);if(promise&&promise.catch)promise.catch(function(){});}catch(ignore){}}}
+fit();clock();['rail','brixton','denmark','farringdon','elephant','pomfret','junction'].forEach(render);refresh();
+window.addEventListener('resize',fit);window.addEventListener('online',refresh);document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh();});document.addEventListener('keydown',function(e){if(e.keyCode===70)fullscreen();if(e.keyCode===82)refresh();});el('refresh').addEventListener('click',refresh);el('fullscreen').addEventListener('click',fullscreen);
+// Display mode is suitable for players that keep the page running in a WebView.
+var displayMode=/\/display\/?$/.test(window.location.pathname)||/[?&]display=1/.test(window.location.search);if(displayMode)el('screen').className='no-controls';
+setInterval(function(){if(!document.hidden||displayMode)refresh();},55000);setInterval(function(){['rail','brixton','denmark','farringdon','elephant','pomfret','junction'].forEach(render);summary();},10000);
+})();
+</script><noscript>This live departure board needs JavaScript enabled.</noscript></body></html>

@@ -1,0 +1,10 @@
+import {readFile,mkdir,writeFile,copyFile} from 'node:fs/promises';
+const html = await readFile(new URL('../app.html',import.meta.url),'utf8');
+const tv = await readFile(new URL('../tv.html',import.meta.url),'utf8');
+const weather=await readFile('worker/weather.mjs','utf8');
+const code=weather+'\n'+(await readFile('worker/api.mjs','utf8')).replace("import {weatherSvg} from './weather.mjs';",'');
+await mkdir('dist/server',{recursive:true});
+await mkdir('dist/.openai',{recursive:true});
+await writeFile('dist/server/index.js','const HTML = '+JSON.stringify(html)+';\nconst TV_HTML = '+JSON.stringify(tv)+';\n'+code);
+await copyFile('.openai/hosting.json','dist/.openai/hosting.json');
+console.log('Built self-contained dashboard Worker.');

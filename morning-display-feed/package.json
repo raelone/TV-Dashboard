@@ -1,0 +1,1 @@
+{"name":"morning-display-feed","private":true,"type":"module","scripts":{"build":"node scripts/build.mjs","test":"node --test scripts/feed.test.mjs"},"dependencies":{"fflate":"0.8.2","opentype.js":"1.3.4"},"devDependencies":{"esbuild":"0.25.12"}}
